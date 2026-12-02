@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的听书 · 订阅源</title>
+<style>
+body{margin:0;background:#0f1115;color:#e7eaf0;font:15px/1.6 -apple-system,"Microsoft YaHei",sans-serif;padding:18px 14px 50px}
+.w{max-width:720px;margin:0 auto}
+h1{font-size:18px;margin:0 0 4px}.s{color:#8b93a3;font-size:13px;margin-bottom:14px}
+.hero{background:#1b2a44;border:1px solid #2b4a7d;border-radius:12px;padding:13px 15px;margin-bottom:14px}
+.hero h2{font-size:14.5px;margin:0 0 6px;color:#bcd3f7}.hero p{margin:0 0 9px;font-size:13px;color:#9fb0c8}
+.card{background:#171a21;border:1px solid #252a34;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.n{font-weight:600;font-size:14px}.p{font:11px/1.4 Consolas,monospace;color:#8b93a3}
+.d{color:#9aa3b2;font-size:12.5px;margin:3px 0 2px}
+.l{font-size:11.5px;color:#8b93a3;margin-top:9px}
+.u{font:11px/1.5 Consolas,monospace;color:#9fb4d6;background:#0d1016;border:1px solid #252a34;border-radius:7px;padding:7px 8px;word-break:break-all}
+.r{display:flex;gap:8px;margin-top:6px;align-items:center}.r .u{flex:1;min-width:0}
+button{cursor:pointer;border:1px solid #252a34;background:#1e222b;color:#e7eaf0;padding:7px 12px;border-radius:8px;font-size:13px}
+button.pri{background:#4c8dff;border-color:#4c8dff;color:#fff}
+button.ok{background:#3ecf8e;border-color:#3ecf8e;color:#06231a}
+ol{padding-left:20px;margin:6px 0 14px;font-size:13.5px;color:#c3cad8}ol li{margin:4px 0}
+.note{border-left:3px solid #d99b3e;background:#1a1d24;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#c8cede;margin-top:14px}
+</style></head><body><div class="w">
+<h1>我的听书 · 可直接订阅的源</h1>
+<div class="s">6 个源包已托管为订阅接口，一条 URL 对应一个包，粘贴即导入</div>
+
+<div class="hero"><h2>只想加一条？用这个（28 源合集）</h2>
+<p>含听书主源 + 音乐源，最全的一包。</p>
+<div class="u" id="m">https://cdn.jsdelivr.net/gh/sanrz/tingshu-subs@main/sub/sources_by_eprendre.json</div>
+<div class="r"><button class="pri" data-copy="https://cdn.jsdelivr.net/gh/sanrz/tingshu-subs@main/sub/sources_by_eprendre.json">复制订阅地址</button><button data-copy="https://cdn.jsdelivr.net/gh/sanrz/tingshu-subs@main/sub-fast/sources_by_eprendre.json">全代理版</button></div></div>
+
+<ol><li>App 左上角「三」→ 源管理</li><li>右上角 + → 粘贴地址 → 确定</li><li>出现订阅源条目并显示版本号 = 成功</li><li>进去打开需要的源开关，回首页刷新</li></ol>
+<div id="l"></div>
+<div class="note"><b>怎么选：</b>「主」走 GitHub raw，「全代理」连 jar 也走 ghfast 中转。加不上就换另一个。<br>若加了但显示「含 0 个源」，是该包与 2.6.0 接口不兼容，不是链接问题。</div>
+</div>
+<script>
+const B='https://cdn.jsdelivr.net/gh/sanrz/tingshu-subs@main';
+const D=[['sources_by_eprendre','28 源合集','听书主源 + 音乐源'],['sources_by_shun','shun 分流源','9 个分流站点'],['sources_by_ting29','听书聚合源','8 个聚合站点'],['sources_by_bxb100','网盘源','本地网盘 / 夸克'],['my_video','视频源','多站点视频（约 10 个）'],['videosource','视频备用源','5 个站点，补充用']];
+const L=document.getElementById('l');
+D.forEach(([pkg,t,d])=>{const m=`${B}/sub/${pkg}.json`,f=`${B}/sub-fast/${pkg}.json`;const c=document.createElement('div');c.className='card';
+c.innerHTML=`<div class="h"><span class="n">${t}</span><span class="p">${pkg}</span></div><div class="d">${d}</div><div class="l">主通道</div><div class="r"><span class="u">${m}</span><button data-copy="${m}">复制</button></div><div class="l">全代理</div><div class="r"><span class="u">${f}</span><button data-copy="${f}">复制</button></div>`;L.appendChild(c);});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=b.dataset.copy;const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}ta.remove();if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});const o=b.textContent;b.textContent='已复制';b.classList.add('ok');setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1400);});
+</script></body></html>

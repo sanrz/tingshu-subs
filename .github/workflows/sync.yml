@@ -11,14 +11,26 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: sync-sources
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Extract jars and build subscriptions
         run: python3 scripts/build.py
+
+      - name: Show result
+        run: |
+          ls -l jars
+          ls -l sub
+          ls -l sub-fast
 
       - name: Commit
         run: |
@@ -27,7 +39,8 @@ jobs:
           git add -A jars sub sub-fast
           if git diff --cached --quiet; then
             echo "no changes"
-          else
-            git commit -m "sync source jars and subscription json"
-            git push
+            exit 0
           fi
+          git commit -m "sync source jars and subscription json"
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main
